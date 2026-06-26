@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная – Компания «Овощи и Фрукты»</title>
+    <style>
+        /* ===== CSS-переменные (основной цвет — синий #3366FF) ===== */
+        :root {
+            --primary: #3366FF;
+            --primary-dark: #2A5BD7;
+            --primary-light: #E8EDFF;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --bg-light: #F8FAFC;
+            --border-radius: 16px;
+            --shadow: 0 8px 30px rgba(0,0,0,0.08);
+            --transition: 0.3s ease;
+        }
+
+        /* ===== Общие стили ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== Шапка ===== */
+        header {
+            background: #fff;
+            border-bottom: 1px solid #E9EDF2;
+            padding: 18px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--text-dark);
+        }
+
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            margin-left: 28px;
+            font-weight: 500;
+            transition: color var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* ===== Основные блоки ===== */
+        .hero {
+            padding: 60px 0 50px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: var(--text-muted);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 36px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background var(--transition), transform var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Преимущества */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .feature-item {
+            background: #fff;
+            padding: 28px 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform var(--transition);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-6px);
+        }
+
+        .feature-item .icon {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+
+        .feature-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Контакты */
+        .contact-section {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin: 40px 0 60px;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            color: var(--text-muted);
+        }
+
+        .contact-info div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Футер */
+        footer {
+            background: #fff;
+            border-top: 1px solid #E9EDF2;
+            padding: 24px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ===== Адаптив ===== */
+        @media (max-width: 700px) {
+            header .container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            nav a {
+                margin: 0 12px;
+                font-size: 0.95rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .contact-info {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            .hero {
+                padding: 40px 0 30px;
+            }
+            .features {
+                grid-template-columns: 1fr;
+            }
+            .btn {
+                padding: 10px 28px;
+                font-size: 0.95rem;
+            }
+        }
+
+        /* ===== ВСТРАИВАЕМ ВИДЖЕТ ЧАТ-БОТА ===== */
+        /* Все стили виджета уже описаны в самом виджете, но чтобы избежать конфликтов,
+           обернём их в блок .chat-widget, который мы уже использовали. 
+           Поскольку весь код виджета идёт ниже, он самодостаточен. */
+        /* (весь код виджета будет вставлен в секцию <style> внутри тела, но мы разместим его в отдельном теге <style> внутри <head>? 
+           Лучше разместить стили виджета прямо внутри виджета, чтобы они не мешали основным. 
+           В предыдущем ответе мы уже дали полноценный CSS для виджета, поэтому я включу его сюда же. */
+    </style>
+    <!-- ===== Подключаем стили виджета (дублируем для надёжности) ===== -->
+    <style>
+        /* === Стили виджета === */
+        .chat-widget * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .chat-widget {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            pointer-events: none;
+        }
+        .chat-widget * {
+            pointer-events: auto;
+        }
+
+        .chat-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary, #3366FF);
+            color: #fff;
+            border: none;
+            box-shadow: 0 4px 16px rgba(51, 102, 255, 0.4);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            transition: transform var(--transition, 0.3s), background var(--transition);
+            position: relative;
+            z-index: 2;
+            flex-shrink: 0;
+        }
+        .chat-toggle:hover {
+            transform: scale(1.05);
+            background: var(--primary-dark, #2A5BD7);
+        }
+        .chat-toggle:active {
+            transform: scale(0.95);
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 380px;
+            max-width: calc(100vw - 40px);
+            height: 520px;
+            max-height: calc(100vh - 160px);
+            background: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: scale(0.8) translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform var(--transition, 0.3s), opacity var(--transition);
+            transform-origin: bottom right;
+            will-change: transform, opacity;
+        }
+        .chat-window.open {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .chat-header {
+            background: var(--primary, #3366FF);
+            color: #fff;
+            padding: 16px 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .chat-header span {
+            flex: 1;
+        }
+        .chat-header .close-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.3rem;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity var(--transition);
+            padding: 0 4px;
+        }
+        .chat-header .close-btn:hover {
+            opacity: 1;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 16px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #F8FAFC;
+        }
+        .message {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 14px;
+            line-height: 1.5;
+            word-break: break-word;
+            animation: messageIn 0.25s ease-out;
+            font-size: 0.95rem;
+        }
+        @keyframes messageIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .message.bot {
+            align-self: flex-start;
+            background: var(--primary-light, #E8EDFF);
+            color: var(--text-dark, #1E293B);
+            border-bottom-left-radius: 4px;
+        }
+        .message.user {
+            align-self: flex-end;
+            background: var(--primary, #3366FF);
+            color: #fff;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 8px;
+            padding: 12px 16px;
+            border-top: 1px solid #E9EDF2;
+            background: #fff;
+            flex-shrink: 0;
+        }
+        .chat-input-area input {
+            flex: 1;
+            border: 1px solid #DCE2EA;
+            border-radius: 30px;
+            padding: 10px 16px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border var(--transition);
+            min-width: 0;
+        }
+        .chat-input-area input:focus {
+            border-color: var(--primary, #3366FF);
+            box-shadow: 0 0 0 3px rgba(51, 102, 255, 0.2);
+        }
+        .chat-input-area button {
+            background: var(--primary, #3366FF);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 0 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background var(--transition), transform var(--transition);
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+        .chat-input-area button:hover {
+            background: var(--primary-dark, #2A5BD7);
+        }
+        .chat-input-area button:active {
+            transform: scale(0.96);
+        }
+
+        @media (max-width: 480px) {
+            .chat-widget {
+                bottom: 16px;
+                right: 16px;
+            }
+            .chat-window {
+                width: calc(100vw - 32px);
+                max-width: none;
+                bottom: 72px;
+                right: 0;
+                height: 60vh;
+                max-height: calc(100vh - 100px);
+                border-radius: 12px;
+            }
+            .chat-toggle {
+                width: 56px;
+                height: 56px;
+                font-size: 24px;
+            }
+            .chat-header {
+                padding: 14px 16px;
+                font-size: 1rem;
+            }
+            .message {
+                font-size: 0.9rem;
+                padding: 8px 12px;
+            }
+            .chat-input-area {
+                padding: 10px 12px;
+            }
+            .chat-input-area input {
+                padding: 8px 14px;
+            }
+            .chat-input-area button {
+                padding: 0 16px;
+            }
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 4px;
+        }
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 10px;
+        }
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+
+        .chat-toggle .icon {
+            display: inline-block;
+            transition: transform var(--transition);
+        }
+        .chat-toggle.open .icon {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== ШАПКА ===== -->
+    <header>
+        <div class="container">
+            <div class="logo">🍅 <span>Овощи</span> и Фрукты</div>
+            <nav>
+                <a href="#">Главная</a>
+                <a href="#">Каталог</a>
+                <a href="#">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== ГЕРОЙ ===== -->
+    <section class="hero">
+        <div class="container">
+            <h1>Свежие <span>овощи и фрукты</span> с доставкой</h1>
+            <p>Натуральные продукты от проверенных фермеров. Закажите сегодня — получите завтра.</p>
+            <a href="#" class="btn">Перейти в каталог</a>
+        </div>
+    </section>
+
+    <!-- ===== ПРЕИМУЩЕСТВА ===== -->
+    <div class="container">
+        <div class="features">
+            <div class="feature-item">
+                <div class="icon">🚀</div>
+                <h3>Быстрая доставка</h3>
+                <p>От 2 часов по городу, по области — в день заказа.</p>
+            </div>
+            <div class="feature-item">
+                <div class="icon">🌿</div>
+                <h3>Эко-продукты</h3>
+                <p>Только сезонные овощи и фрукты без ГМО и химии.</p>
+            </div>
+            <div class="feature-item">
+                <div class="icon">💰</div>
+                <h3>Цены от фермы</h3>
+                <p>Прямые поставки — выгодные цены для вас.</p>
+            </div>
+            <div class="feature-item">
+                <div class="icon">📞</div>
+                <h3>Поддержка 24/7</h3>
+                <p>Наши менеджеры всегда на связи в чате или по телефону.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== КОНТАКТЫ ===== -->
+    <div class="container">
+        <div class="contact-section">
+            <h2>📬 Контактная информация</h2>
+            <div class="contact-info">
+                <div>📞 +7 (999) 123-45-67</div>
+                <div>✉️ info@ovoshi-frukti.ru</div>
+                <div>📍 г. Москва, ул. Садовая, 12</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ФУТЕР ===== -->
+    <footer>
+        <div class="container">
+            &copy; 2026 «Овощи и Фрукты». Все права защищены.
+        </div>
+    </footer>
+
+    <!-- ===== ВИДЖЕТ ЧАТ-БОТА ===== -->
+    <!-- Код виджета (полностью скопирован из предыдущего ответа с небольшими правками) -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <span>💬 Чат-помощник</span>
+                <button class="close-btn" id="closeChatBtn" aria-label="Закрыть чат">✕</button>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Введите сообщение..." autocomplete="off">
+                <button id="sendBtn">Отправить</button>
+            </div>
+        </div>
+        <button class="chat-toggle" id="chatToggle" aria-label="Открыть чат">
+            <span class="icon">💬</span>
+        </button>
+    </div>
+
+    <script>
+        (function() {
+            // === Все переменные и логика виджета ===
+            const chatToggle = document.getElementById('chatToggle');
+            const chatWindow = document.getElementById('chatWindow');
+            const closeChatBtn = document.getElementById('closeChatBtn');
+            const chatMessages = document.getElementById('chatMessages');
+            const chatInput = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('sendBtn');
+
+            const STATE = {
+                INITIAL: 'initial',
+                AWAITING_ORDER: 'awaiting_order',
+                AWAITING_CONTACT: 'awaiting_contact'
+            };
+            let currentState = STATE.INITIAL;
+            let messages = [];
+            const STORAGE_KEY = 'chatBotMessages';
+            const GREETING = `Чем могу помочь? Варианты:\n1. Статус заказа\n2. Возврат товара\n3. Связаться с менеджером`;
+
+            function loadMessages() {
+                try {
+                    const stored = localStorage.getItem(STORAGE_KEY);
+                    if (stored) {
+                        const parsed = JSON.parse(stored);
+                        if (Array.isArray(parsed)) {
+                            messages = parsed;
+                            return;
+                        }
+                    }
+                } catch (e) {}
+                messages = [];
+            }
+
+            function saveMessages() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+                } catch (e) {}
+            }
+
+            function renderMessage(msg) {
+                const div = document.createElement('div');
+                div.className = `message ${msg.sender}`;
+                div.textContent = msg.text;
+                chatMessages.appendChild(div);
+            }
+
+            function renderMessages() {
+                chatMessages.innerHTML = '';
+                messages.forEach(msg => renderMessage(msg));
+                scrollToBottom();
+            }
+
+            function scrollToBottom() {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function addBotMessage(text) {
+                messages.push({ sender: 'bot', text: text });
+                renderMessage({ sender: 'bot', text: text });
+                saveMessages();
+                scrollToBottom();
+            }
+
+            function addUserMessage(text) {
+                messages.push({ sender: 'user', text: text });
+                renderMessage({ sender: 'user', text: text });
+                saveMessages();
+                scrollToBottom();
+            }
+
+            function toggleChat() {
+                const isOpen = chatWindow.classList.toggle('open');
+                chatToggle.classList.toggle('open');
+                if (isOpen) {
+                    chatInput.focus();
+                    scrollToBottom();
+                }
+            }
+
+            function closeChat() {
+                chatWindow.classList.remove('open');
+                chatToggle.classList.remove('open');
+            }
+
+            function processUserInput(input) {
+                const normalized = input.trim().toLowerCase();
+
+                if (currentState === STATE.INITIAL) {
+                    if (normalized === '1') {
+                        addBotMessage('Введите номер заказа:');
+                        currentState = STATE.AWAITING_ORDER;
+                        return;
+                    } else if (normalized === '2') {
+                        addBotMessage('Функция возврата товара временно недоступна. Пожалуйста, свяжитесь с менеджером через опцию 3.');
+                        addBotMessage(GREETING);
+                        return;
+                    } else if (normalized === '3') {
+                        addBotMessage('Пожалуйста, оставьте ваш email и телефон в формате: email, телефон (например, user@mail.ru, +79123456789)');
+                        currentState = STATE.AWAITING_CONTACT;
+                        return;
+                    } else {
+                        addBotMessage('Пожалуйста, выберите один из вариантов (1, 2 или 3).');
+                        addBotMessage(GREETING);
+                        return;
+                    }
+                }
+
+                if (currentState === STATE.AWAITING_ORDER) {
+                    const orderNumber = input.trim() || '123';
+                    addBotMessage(`Заказ #${orderNumber} в пути.`);
+                    currentState = STATE.INITIAL;
+                    addBotMessage(GREETING);
+                    return;
+                }
+
+                if (currentState === STATE.AWAITING_CONTACT) {
+                    addBotMessage('Спасибо! Наш менеджер свяжется с вами в ближайшее время.');
+                    currentState = STATE.INITIAL;
+                    addBotMessage(GREETING);
+                    return;
+                }
+
+                addBotMessage('Извините, я не понял. Пожалуйста, выберите вариант из списка.');
+                addBotMessage(GREETING);
+                currentState = STATE.INITIAL;
+            }
+
+            function handleSend() {
+                const text = chatInput.value.trim();
+                if (text === '') return;
+                addUserMessage(text);
+                chatInput.value = '';
+                chatInput.focus();
+                processUserInput(text);
+            }
+
+            function init() {
+                loadMessages();
+                if (messages.length === 0) {
+                    addBotMessage(GREETING);
+                    saveMessages();
+                } else {
+                    renderMessages();
+                    currentState = STATE.INITIAL;
+                }
+
+                chatToggle.addEventListener('click', toggleChat);
+                closeChatBtn.addEventListener('click', closeChat);
+                sendBtn.addEventListener('click', handleSend);
+                chatInput.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleSend();
+                    }
+                });
+
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' && chatWindow.classList.contains('open')) {
+                        closeChat();
+                    }
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', init);
+        })();
+    </script>
+</body>
+</html>
